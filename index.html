@@ -2,80 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <title>Locker</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; background: #000; }
-    iframe { display: block; width: 100%; height: 100%; min-height: 100vh; border: 0; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <meta http-equiv="refresh" content="0; url=/vault.html">
+  <title>Vault — Shared file space</title>
+  <script>window.location.replace('/vault.html');</script>
 </head>
 <body>
-  <iframe id="locker" src="/locker.html" title="Personal file locker"></iframe>
-  <script>
-    (function () {
-      var frame = document.getElementById("locker");
-      var mascotSrc = "/702949113e7ed33f57e870b30a5cf7e5.webp";
-      var polish = [
-        "/* Softer, calmer motion while preserving the original terminal look. */",
-        "body::after{opacity:.28}",
-        "header{transition:background-color .25s ease,border-color .25s ease}",
-        ".box{border-radius:12px;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),border-color .25s ease,box-shadow .25s ease!important}",
-        ".box.in{transform:translateY(0)}",
-        ".box:hover{border-color:rgba(255,79,163,.58);box-shadow:0 12px 36px rgba(0,0,0,.2),0 0 24px rgba(255,79,163,.06)}",
-        ".st{border-radius:9px;transition:transform .22s ease,border-color .22s ease,background-color .22s ease}",
-        ".st:hover{transform:translateY(-3px);background:rgba(255,79,163,.045)}",
-        ".drop{border-radius:10px;animation:none!important;transition:border-color .22s ease,background-color .22s ease,box-shadow .22s ease,transform .22s ease!important}",
-        ".drop:hover{transform:translateY(-2px)}",
-        ".row{animation:none!important;transition:background-color .18s ease,border-color .18s ease!important}",
-        ".act button,.act a,.bar2 button,#burger{border-radius:7px;transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s ease,box-shadow .18s ease!important}",
-        ".act button:hover,.act a:hover,.bar2 button:hover{transform:translateY(-1px)}",
-        ".mas{border-radius:16px;overflow:hidden;animation:mascotDrift 7s ease-in-out infinite!important;transition:box-shadow .3s ease,border-color .3s ease!important}",
-        ".mas img{width:100%;height:100%;object-fit:cover;display:block}",
-        "@keyframes mascotDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}",
-        "h1{animation:none!important}",
-        "#boot{transition:opacity .35s ease,filter .35s ease!important}",
-        "#boot.out{filter:blur(3px)}",
-        "#side{transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear .28s!important}",
-        "#side button{transition:opacity .22s ease,transform .22s ease,background-color .18s ease,color .18s ease!important}",
-        "#scrim{transition:opacity .22s ease!important}",
-        "@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}"
-      ].join("\n");
-
-      function applyPolish() {
-        try {
-          var doc = frame.contentDocument;
-          if (!doc) return;
-          if (!doc.getElementById("clean-motion-overrides")) {
-            var style = doc.createElement("style");
-            style.id = "clean-motion-overrides";
-            style.textContent = polish;
-            doc.head.appendChild(style);
-          }
-
-          var mascot = doc.getElementById("mas");
-          if (!mascot || mascot.querySelector("img")) return;
-          var image = doc.createElement("img");
-          image.src = mascotSrc;
-          image.alt = "Power mascot";
-          image.loading = "eager";
-          image.onerror = function () {
-            mascot.textContent = "Mascot image could not be loaded.";
-          };
-          mascot.textContent = "";
-          mascot.appendChild(image);
-        } catch (error) {
-          // Keep the locker usable if the host prevents same-origin access.
-        }
-      }
-
-      frame.addEventListener("load", function () {
-        applyPolish();
-        // Recheck after the locker finishes initializing its saved mascot.
-        window.setTimeout(applyPolish, 1200);
-      });
-    })();
-  </script>
+  <p>Opening the shared vault… If you are not redirected, <a href="/vault.html">open it here</a>.</p>
 </body>
 </html>
