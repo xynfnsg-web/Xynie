@@ -17,13 +17,45 @@
     (function () {
       var frame = document.getElementById("locker");
       var mascotSrc = "/702949113e7ed33f57e870b30a5cf7e5.webp";
+      var polish = [
+        "/* Softer, calmer motion while preserving the original terminal look. */",
+        "body::after{opacity:.28}",
+        "header{transition:background-color .25s ease,border-color .25s ease}",
+        ".box{border-radius:12px;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),border-color .25s ease,box-shadow .25s ease!important}",
+        ".box.in{transform:translateY(0)}",
+        ".box:hover{border-color:rgba(255,79,163,.58);box-shadow:0 12px 36px rgba(0,0,0,.2),0 0 24px rgba(255,79,163,.06)}",
+        ".st{border-radius:9px;transition:transform .22s ease,border-color .22s ease,background-color .22s ease}",
+        ".st:hover{transform:translateY(-3px);background:rgba(255,79,163,.045)}",
+        ".drop{border-radius:10px;animation:none!important;transition:border-color .22s ease,background-color .22s ease,box-shadow .22s ease,transform .22s ease!important}",
+        ".drop:hover{transform:translateY(-2px)}",
+        ".row{animation:none!important;transition:background-color .18s ease,border-color .18s ease!important}",
+        ".act button,.act a,.bar2 button,#burger{border-radius:7px;transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s ease,box-shadow .18s ease!important}",
+        ".act button:hover,.act a:hover,.bar2 button:hover{transform:translateY(-1px)}",
+        ".mas{border-radius:16px;overflow:hidden;animation:mascotDrift 7s ease-in-out infinite!important;transition:box-shadow .3s ease,border-color .3s ease!important}",
+        ".mas img{width:100%;height:100%;object-fit:cover;display:block}",
+        "@keyframes mascotDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}",
+        "h1{animation:none!important}",
+        "#boot{transition:opacity .35s ease,filter .35s ease!important}",
+        "#boot.out{filter:blur(3px)}",
+        "#side{transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear .28s!important}",
+        "#side button{transition:opacity .22s ease,transform .22s ease,background-color .18s ease,color .18s ease!important}",
+        "#scrim{transition:opacity .22s ease!important}",
+        "@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}"
+      ].join("\n");
 
-      function addMascotFallback() {
+      function applyPolish() {
         try {
           var doc = frame.contentDocument;
-          var mascot = doc && doc.getElementById("mas");
-          if (!mascot || mascot.querySelector("img")) return;
+          if (!doc) return;
+          if (!doc.getElementById("clean-motion-overrides")) {
+            var style = doc.createElement("style");
+            style.id = "clean-motion-overrides";
+            style.textContent = polish;
+            doc.head.appendChild(style);
+          }
 
+          var mascot = doc.getElementById("mas");
+          if (!mascot || mascot.querySelector("img")) return;
           var image = doc.createElement("img");
           image.src = mascotSrc;
           image.alt = "Power mascot";
@@ -34,15 +66,14 @@
           mascot.textContent = "";
           mascot.appendChild(image);
         } catch (error) {
-          // The embedded locker remains usable if the host blocks frame access.
+          // Keep the locker usable if the host prevents same-origin access.
         }
       }
 
       frame.addEventListener("load", function () {
-        addMascotFallback();
-        // The locker initializes its saved mascot asynchronously; apply the
-        // default only if that process leaves the mascot slot empty.
-        window.setTimeout(addMascotFallback, 1200);
+        applyPolish();
+        // Recheck after the locker finishes initializing its saved mascot.
+        window.setTimeout(applyPolish, 1200);
       });
     })();
   </script>
