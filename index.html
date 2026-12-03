@@ -4,45 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#09090d">
-  <title>Connecting to Vault…</title>
+  <title>Vault — Shared file space</title>
   <style>
-    :root{color-scheme:dark;--bg:#09090d;--pink:#ff5cab;--cyan:#80e7e5;--muted:#928d9c;--green:#a4e7bd;font-family:"DM Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
-    *{box-sizing:border-box}html,body{width:100%;min-height:100%;margin:0}body{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(255,92,171,.11),transparent 36%),radial-gradient(ellipse at 50% 100%,rgba(128,231,229,.06),transparent 50%),var(--bg);color:#f4f1f8;display:grid;place-items:center}
-    .noise{position:fixed;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.07) 4px);mix-blend-mode:screen}.grid{position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(128,231,229,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(128,231,229,.1) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
-    .loader{position:relative;width:min(520px,calc(100% - 36px));padding:30px;border:1px solid #302c38;background:rgba(13,13,19,.88);box-shadow:0 24px 100px #0009,0 0 55px rgba(255,92,171,.08);animation:appear .55s cubic-bezier(.2,.8,.2,1) both}.loader:before,.loader:after{content:"";position:absolute;width:14px;height:14px;border-color:var(--pink);border-style:solid}.loader:before{top:-1px;left:-1px;border-width:2px 0 0 2px}.loader:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;letter-spacing:.04em}.mark{width:35px;height:35px;display:grid;place-items:center;border:1px solid rgba(255,92,171,.45);border-radius:10px;color:var(--pink);box-shadow:0 0 24px rgba(255,92,171,.15)}.mark svg{width:19px}.tag{margin-left:auto;color:var(--muted);font-size:9px;letter-spacing:.12em}.headline{margin:31px 0 7px;font:700 clamp(21px,5vw,27px)/1.2 var(--mono,inherit);letter-spacing:-.05em}.headline span{color:var(--pink)}.subtitle{color:var(--muted);font-size:11px;margin:0 0 21px}.terminal{height:142px;overflow:hidden;padding:15px;border:1px solid #25232d;background:#09090d;color:#b1acba;font-size:11px;line-height:1.9}.line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:line-in .3s ease both}.prompt{color:var(--cyan)}.ok{color:var(--green)}.pink{color:var(--pink)}.progress-meta{display:flex;justify-content:space-between;margin:16px 0 7px;color:var(--muted);font-size:9px;letter-spacing:.08em}.percent{color:var(--cyan)}.track{height:5px;background:#27242e;overflow:hidden}.track span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--pink),#b777ff,var(--cyan));box-shadow:0 0 15px rgba(255,92,171,.45);transition:width .16s ease}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:#686371;font-size:9px;letter-spacing:.1em}.pulse{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:pulse 1s ease-in-out infinite}.skip{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:#827d8b;font-size:10px;text-decoration:none;transition:color .2s}.skip:hover{color:var(--cyan)}.skip kbd{padding:3px 6px;border:1px solid #35313d;border-radius:4px;font:inherit}
-    @keyframes appear{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}@keyframes line-in{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}@keyframes pulse{50%{opacity:.35;box-shadow:none}}
-    @media(max-width:480px){.loader{padding:22px}.tag{display:none}.terminal{height:136px;font-size:10px}.headline{margin-top:25px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    :root{color-scheme:dark;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{display:grid;place-items:center;background:#09090d;color:#f4f1f8}.loader{width:min(520px,calc(100% - 36px));text-align:left}.label{display:flex;justify-content:space-between;margin-bottom:12px;color:#9995a5;font-size:11px}.title{margin:0 0 18px;font-size:22px}.terminal{height:120px;overflow:hidden;padding:14px;border:1px solid #302c38;border-radius:10px;background:#0d0d13;color:#aaa5b3;font-size:11px;line-height:1.9}.cyan{color:#80e7e5}.pink{color:#ff5cab}.track{height:4px;margin-top:16px;background:#292631;overflow:hidden}.track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff5cab,#b777ff,#80e7e5);transition:width .15s linear}
   </style>
 </head>
 <body>
-  <div class="grid" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
-  <main class="loader" aria-labelledby="title">
-    <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z" stroke="currentColor" stroke-width="1.6"/><path d="M4 9h16M8 5v4m8-4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>VAULT<span style="color:var(--pink)">://</span>ACCESS</span><span class="tag">SHARED SPACE · SECURE SESSION</span></div>
-    <h1 class="headline" id="title">Establishing <span>connection</span></h1>
-    <p class="subtitle">Running a visual access sequence. Your files are not being scanned or altered.</p>
-    <div class="terminal" id="terminal" aria-live="off"><div class="line"><span class="prompt">$</span> vault --connect --shared</div></div>
-    <div class="progress-meta"><span id="status"><i class="pulse"></i>INITIALIZING</span><span class="percent" id="percent">00%</span></div>
-    <div class="track" role="progressbar" aria-label="Loading vault" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div>
-    <div class="foot"><span>VAULT SYSTEMS</span><span>PLEASE WAIT<span id="dots">...</span></span></div>
-  </main>
-  <a class="skip" id="skip" href="/vault.html">Taking too long? <kbd>OPEN VAULT</kbd></a>
+  <main class="loader" aria-label="Loading shared vault"><div class="label"><span>VAULT://CONNECT</span><span id="percent">0%</span></div><h1 class="title">Establishing <span class="pink">connection</span></h1><div class="terminal" id="terminal"><div><span class="cyan">$</span> locating shared vault</div></div><div class="track"><span id="bar"></span></div></main>
   <script>
     (function(){
-      var lines=[
-        ['> locating shared vault endpoint','prompt'],
-        ['> negotiating secure channel','prompt'],
-        ['> verifying session integrity','prompt'],
-        ['> mounting shared file space','prompt'],
-        ['> vault is ready','ok']
-      ];
-      var terminal=document.getElementById('terminal'),bar=document.getElementById('bar'),percent=document.getElementById('percent'),status=document.getElementById('status'),progress=document.querySelector('[role="progressbar"]'),skip=document.getElementById('skip');
-      var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var start=Date.now(),duration=reduced?150:2300,index=0;
-      function finish(){window.location.replace('/vault.html')}
-      skip.addEventListener('click',function(event){event.preventDefault();finish()});
-      function tick(){var p=Math.min(100,Math.round((Date.now()-start)/duration*100));bar.style.width=p+'%';percent.textContent=(p<10?'0':'')+p+'%';progress.setAttribute('aria-valuenow',p);if(p<30)status.innerHTML='<i class="pulse"></i>INITIALIZING';else if(p<72)status.innerHTML='<i class="pulse"></i>ESTABLISHING LINK';else status.innerHTML='<i class="pulse"></i>MOUNTING VAULT';while(index<lines.length&&p>=(index+1)*17){var row=document.createElement('div');row.className='line';var span=document.createElement('span');span.className=lines[index][1];span.textContent=lines[index][0];row.appendChild(span);terminal.appendChild(row);terminal.scrollTop=terminal.scrollHeight;index++}if(p>=100){status.innerHTML='<i class="pulse"></i>ACCESS READY';setTimeout(finish,260)}else requestAnimationFrame(tick)}
-      if(reduced){finish();return}requestAnimationFrame(tick);setTimeout(function(){if(document.visibilityState==='visible'&&window.location.pathname!=='/vault.html')finish()},5000);
+      var start=performance.now(),duration=2200,bar=document.getElementById('bar'),percent=document.getElementById('percent'),terminal=document.getElementById('terminal');
+      var lines=['mounting shared file space','verifying session','connection established'];
+      var index=0;
+      function step(now){
+        var p=Math.min(100,Math.round((now-start)/duration*100));
+        bar.style.width=p+'%';percent.textContent=p+'%';
+        var threshold=(index+1)*30;
+        if(p>=threshold&&index<lines.length){
+          var row=document.createElement('div');
+          row.innerHTML='<span class="cyan">$</span> '+lines[index++];
+          terminal.appendChild(row);terminal.scrollTop=terminal.scrollHeight;
+        }
+        if(p<100){requestAnimationFrame(step)}else{terminal.appendChild(Object.assign(document.createElement('div'),{innerHTML:'<span class="pink">✓</span> opening vault'}));setTimeout(function(){window.location.replace('/vault.html')},250)}
+      }
+      requestAnimationFrame(step);
     })();
   </script>
 </body>
